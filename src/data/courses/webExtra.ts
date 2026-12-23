@@ -1,0 +1,218 @@
+import { Unit } from '../../types';
+
+export const webExtraUnits: Unit[] = [
+  {
+    id: 'web-u4',
+    sectionTitle: 'Sekcja 2 · Interaktywne formularze',
+    unitNumber: 4,
+    title: 'Formularze i dostępność',
+    description: 'Twórz dostępne pola input, etykiety label oraz walidację HTML5.',
+    guidebook: [
+      {
+        title: 'Łączenie label z input',
+        description: 'Atrybut for w <label> musi pasować do id w <input>, aby kliknięcie etykiety ustawiało fokus.',
+        code: '<label for="email">E-mail</label>\n<input id="email" type="email" required />',
+      },
+    ],
+    nodes: [
+      {
+        id: 'web-u4-l1',
+        kind: 'lesson',
+        title: 'Input i walidacja',
+        subtitle: 'Lekcja 1 z 2',
+        xpReward: 20,
+        exercises: [
+          {
+            id: 'w-4-1',
+            type: 'fill_blank',
+            prompt: 'Wymuś wypełnienie pola przed wysłaniem formularza:',
+            codeTemplate: '<input type="text" name="nick" ___ />',
+            options: ['required', 'must', 'needed', 'validate'],
+            answer: 'required',
+            explanation: 'Atrybut boolean required aktywuje wbudowaną walidację przeglądarki.',
+          },
+          {
+            id: 'w-4-2',
+            type: 'multiple_choice',
+            prompt: 'Który atrybut zapewnia etykietę przyciskowi z samą ikoną (dla czytników ekranu)?',
+            options: ['aria-label', 'title-text', 'role-name', 'alt-button'],
+            correctIndex: 0,
+            explanation: 'aria-label opisuje funkcję przycisku użytkownikom technologii asystujących.',
+          },
+        ],
+      },
+      {
+        id: 'web-u4-chest',
+        kind: 'chest',
+        title: 'Skrzynka dostępności',
+        subtitle: 'Bonus rozdziału',
+        xpReward: 0,
+        fishReward: 35,
+        exercises: [],
+      },
+      {
+        id: 'web-u4-boss',
+        kind: 'boss',
+        title: 'Test formularzy',
+        subtitle: 'Sprawdzian · +30 XP',
+        xpReward: 30,
+        exercises: [
+          {
+            id: 'w-4-b1',
+            type: 'type_code',
+            prompt: 'Wpisz pole hasła z type="password":',
+            placeholder: '<input ... />',
+            answer: '<input type="password" />',
+            acceptedAnswers: ['<input type="password">'],
+            explanation: 'type="password" ukrywa wpisywane znaki na ekranie.',
+          },
+          {
+            id: 'w-4-b2',
+            type: 'fill_blank',
+            prompt: 'Połącz etykietę label z inputem o id="nick":',
+            codeTemplate: '<label ___="nick">Nick</label>\n<input id="nick" type="text" />',
+            options: ['for', 'to', 'id', 'name'],
+            answer: 'for',
+            explanation: 'Atrybut for w HTML (w React: htmlFor) wiąże etykietę z polem formularza.',
+          },
+          {
+            id: 'w-4-b3',
+            type: 'multiple_choice',
+            prompt: 'Który typ pola input wyświetla klawiaturę z @ na telefonach?',
+            options: ['type="email"', 'type="text"', 'type="mail"', 'type="address"'],
+            correctIndex: 0,
+            explanation: 'Semantyczne typy pól ułatwiają wpisywanie danych na urządzeniach mobilnych.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'web-u5',
+    sectionTitle: 'Sekcja 3 · Ruch i warstwy',
+    unitNumber: 5,
+    title: 'Pozycjonowanie i animacje',
+    description: 'Panuj nad position, z-index, płynnymi transition oraz @keyframes.',
+    guidebook: [
+      {
+        title: 'Płynne przejścia',
+        description: 'Animuj głównie transform oraz opacity dla płynnych 60 kl./s.',
+        code: '.btn {\n  transition: transform 150ms ease;\n}\n.btn:hover {\n  transform: translateY(-2px);\n}',
+      },
+    ],
+    nodes: [
+      {
+        id: 'web-u5-l1',
+        kind: 'lesson',
+        title: 'Position i z-index',
+        subtitle: 'Lekcja 1 z 2',
+        xpReward: 25,
+        exercises: [
+          {
+            id: 'w-5-1',
+            type: 'match_pairs',
+            prompt: 'Połącz wartość position z jej zachowaniem:',
+            pairs: [
+              { id: 'ps1', left: 'sticky', right: 'Przykleja się przy przewijaniu' },
+              { id: 'ps2', left: 'fixed', right: 'Stała względem okna' },
+              { id: 'ps3', left: 'absolute', right: 'Względem rodzica positioned' },
+              { id: 'ps4', left: 'relative', right: 'Punkt odniesienia dla dzieci' },
+            ],
+            explanation: 'Dobre zrozumienie position eliminuje większość problemów z nakładaniem elementów.',
+          },
+        ],
+      },
+      {
+        id: 'web-u5-l2',
+        kind: 'practice',
+        title: 'Transform i transition',
+        subtitle: 'Lekcja 2 z 2',
+        xpReward: 25,
+        exercises: [
+          {
+            id: 'w-5-2',
+            type: 'multiple_choice',
+            prompt: 'Które właściwości są najszybsze do animowania (kompozytor GPU)?',
+            options: ['transform i opacity', 'width i height', 'top i left', 'margin i padding'],
+            correctIndex: 0,
+            explanation: 'transform i opacity nie wymuszają przeliczania layoutu strony.',
+          },
+        ],
+      },
+      {
+        id: 'web-u5-boss',
+        kind: 'boss',
+        title: 'Test animacji CSS',
+        subtitle: 'Sprawdzian · +35 XP',
+        xpReward: 35,
+        exercises: [
+          {
+            id: 'w-5-b1',
+            type: 'fill_blank',
+            prompt: 'Powiększ przycisk delikatnie po najechaniu myszką:',
+            codeTemplate: '.btn:hover {\n  ___: scale(1.04);\n}',
+            options: ['transform', 'size', 'zoom-fx', 'grow'],
+            answer: 'transform',
+            explanation: 'Funkcja scale() działa jako wartość właściwości transform.',
+          },
+          {
+            id: 'w-5-b2',
+            type: 'multiple_choice',
+            prompt: 'Która reguła CSS wyłącza animacje dla osób wrażliwych na ruch?',
+            options: [
+              '@media (prefers-reduced-motion: reduce)',
+              '@media (no-animation)',
+              '@keyframes stop',
+              'animation-disable: true',
+            ],
+            correctIndex: 0,
+            explanation: 'Respektowanie prefers-reduced-motion to ważny standard dostępności (a11y).',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'web-u6',
+    sectionTitle: 'Sekcja 3 · Nowoczesny CSS',
+    unitNumber: 6,
+    title: 'Zmienne CSS i płynna typografia',
+    description: 'Używaj Custom Properties, funkcji clamp() oraz responsywnych proporcji.',
+    guidebook: [
+      {
+        title: 'Zmienne CSS (:root)',
+        description: 'Ułatwiają tworzenie spójnych palet kolorów i motywów jasny/ciemny.',
+        code: ':root {\n  --surface: #151820;\n}\n.karta {\n  background: var(--surface);\n}',
+      },
+    ],
+    nodes: [
+      {
+        id: 'web-u6-l1',
+        kind: 'lesson',
+        title: 'Zmienne i clamp()',
+        subtitle: 'Lekcja 1 z 1',
+        xpReward: 25,
+        exercises: [
+          {
+            id: 'w-6-1',
+            type: 'code_blocks',
+            prompt: 'Użyj zmiennej --bg jako koloru tła:',
+            tokens: ['background', ':', 'var(', '--bg', ')', ';', '$bg'],
+            correctOrder: ['background', ':', 'var(', '--bg', ')', ';'],
+            acceptedOutputs: ['background: var(--bg);', 'background: var(--bg)'],
+            explanation: 'Zmienne CSS odczytujemy za pomocą funkcji var(--nazwa).',
+          },
+        ],
+      },
+      {
+        id: 'web-u6-chest',
+        kind: 'chest',
+        title: 'Korona Weba',
+        subtitle: 'Skarb finałowy',
+        xpReward: 0,
+        fishReward: 60,
+        exercises: [],
+      },
+    ],
+  },
+];

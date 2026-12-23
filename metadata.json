@@ -1,0 +1,6 @@
+{
+  "name": "KotKod",
+  "description": "Interaktywna aplikacja do nauki programowania inspirowana Duolingo w szarym motywie kocim z możliwością zmiany języka programowania.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

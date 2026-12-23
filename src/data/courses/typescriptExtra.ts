@@ -1,0 +1,218 @@
+import { Unit } from '../../types';
+
+export const typescriptExtraUnits: Unit[] = [
+  {
+    id: 'ts-u4',
+    sectionTitle: 'Sekcja 2 · Bezpieczeństwo typów',
+    unitNumber: 4,
+    title: 'Type Narrowing i unie',
+    description: 'Zawężaj typy przy pomocy typeof, operatora in oraz unii z dyskryminatorem.',
+    guidebook: [
+      {
+        title: 'Zawężanie typów (narrowing)',
+        description: 'Sprawdzenie typeof pozwala TypeScriptowi bezpiecznie użyć metod danego typu.',
+        code: 'function format(val: string | number) {\n  if (typeof val === "string") return val.toUpperCase();\n  return val.toFixed(2);\n}',
+      },
+    ],
+    nodes: [
+      {
+        id: 'ts-u4-l1',
+        kind: 'lesson',
+        title: 'typeof i operator in',
+        subtitle: 'Lekcja 1 z 2',
+        xpReward: 20,
+        exercises: [
+          {
+            id: 'ts-4-1',
+            type: 'fill_blank',
+            prompt: 'Zawęź typ obiektu sprawdzając czy posiada właściwość miaucz:',
+            codeTemplate: 'if ("miaucz" ___ zwierzak) {\n  zwierzak.miaucz();\n}',
+            options: ['in', 'of', 'has', 'is'],
+            answer: 'in',
+            explanation: 'Operator in pozwala rozróżnić obiekty w unii na podstawie obecności właściwości.',
+          },
+          {
+            id: 'ts-4-2',
+            type: 'multiple_choice',
+            prompt: 'Do czego służy as const?',
+            options: [
+              'Zamraża wartości jako wąskie typy literałów i readonly',
+              'Konwertuje zmienną na const w JS',
+              'Usuwa typowanie w danym pliku',
+              'Tworzy pustą tablicę',
+            ],
+            correctIndex: 0,
+            explanation: 'as const zachowuje dokładne wartości literałów i blokuje mutacje.',
+          },
+        ],
+      },
+      {
+        id: 'ts-u4-chest',
+        kind: 'chest',
+        title: 'Skrzynka strażników typów',
+        subtitle: 'Bonus rozdziału',
+        xpReward: 0,
+        fishReward: 35,
+        exercises: [],
+      },
+      {
+        id: 'ts-u4-boss',
+        kind: 'boss',
+        title: 'Test narrowing',
+        subtitle: 'Sprawdzian · +35 XP',
+        xpReward: 35,
+        exercises: [
+          {
+            id: 'ts-4-b1',
+            type: 'multiple_choice',
+            prompt: 'Czym jest typ never?',
+            options: [
+              'Reprezentuje wartość, która nigdy nie może wystąpić',
+              'Synonim null',
+              'Typ obiektu bez pól',
+              'To samo co any',
+            ],
+            correctIndex: 0,
+            explanation: 'never pojawia się np. w funkcjach, które zawsze rzucają wyjątek lub przy wyczerpanym switch.',
+          },
+          {
+            id: 'ts-4-b2',
+            type: 'fill_blank',
+            prompt: 'Zawęź typ wartości x jako tablicę:',
+            codeTemplate: 'if (Array.___(x)) {\n  console.log(x.length);\n}',
+            options: ['isArray', 'check', 'hasList', 'ofArray'],
+            answer: 'isArray',
+            explanation: 'Array.isArray(x) jest wbudowanym strażnikiem typu (type guard) w JS/TS.',
+          },
+          {
+            id: 'ts-4-b3',
+            type: 'code_blocks',
+            prompt: 'Zadeklaruj funkcję strażnika typu czyString:',
+            tokens: ['function', 'czyString(x: unknown)', ':', 'x is string', '{', '}'],
+            correctOrder: ['function', 'czyString(x: unknown)', ':', 'x is string', '{', '}'],
+            explanation: 'Predykat x is string mówi TypeScriptowi, jaki typ ma x, gdy funkcja zwróci true.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ts-u5',
+    sectionTitle: 'Sekcja 3 · Typy narzędziowe',
+    unitNumber: 5,
+    title: 'Utility Types',
+    description: 'Przekształcaj istniejące typy bez duplikacji kodu: Pick, Omit, ReturnType.',
+    guidebook: [
+      {
+        title: 'Pick i Omit',
+        description: 'Pick wybiera podzbiór pól, a Omit usuwa wskazane pola z typu.',
+        code: 'type Podglad = Pick<Kot, "imie" | "wiek">;\ntype BezId = Omit<Kot, "id">;',
+      },
+    ],
+    nodes: [
+      {
+        id: 'ts-u5-l1',
+        kind: 'lesson',
+        title: 'Pick, Omit, Required',
+        subtitle: 'Lekcja 1 z 2',
+        xpReward: 25,
+        exercises: [
+          {
+            id: 'ts-5-1',
+            type: 'match_pairs',
+            prompt: 'Połącz Utility Type z jego działaniem:',
+            pairs: [
+              { id: 'ut1', left: 'Pick<T, K>', right: 'Zachowuje wybrane pola' },
+              { id: 'ut2', left: 'Omit<T, K>', right: 'Usuwa wskazane pola' },
+              { id: 'ut3', left: 'Partial<T>', right: 'Wszystkie pola opcjonalne' },
+              { id: 'ut4', left: 'Required<T>', right: 'Wszystkie pola wymagane' },
+            ],
+            explanation: 'Utility Types oszczędzają mnóstwo ręcznego przepisywania interfejsów.',
+          },
+          {
+            id: 'ts-5-2',
+            type: 'type_code',
+            prompt: 'Utwórz typ NowyKot będący Kot bez pola "id":',
+            placeholder: 'type NowyKot = ...',
+            answer: 'type NowyKot = Omit<Kot, "id">',
+            explanation: 'Omit<T, K> idealnie sprawdza się przy typach formularzy tworzenia rekordu.',
+          },
+        ],
+      },
+      {
+        id: 'ts-u5-boss',
+        kind: 'boss',
+        title: 'Test Utility Types',
+        subtitle: 'Sprawdzian · +35 XP',
+        xpReward: 35,
+        exercises: [
+          {
+            id: 'ts-5-b1',
+            type: 'multiple_choice',
+            prompt: 'Co zwróci ReturnType<typeof fn>?',
+            options: [
+              'Typ zwracany przez funkcję fn',
+              'Tablicę argumentów funkcji',
+              'Samą funkcję fn',
+              'Typ boolean',
+            ],
+            correctIndex: 0,
+            explanation: 'ReturnType pozwala pobierać typ wyniku bez ręcznego powielania definicji.',
+          },
+          {
+            id: 'ts-5-b2',
+            type: 'fill_blank',
+            prompt: 'Zablokuj możliwość zmiany pól obiektu cfg:',
+            codeTemplate: 'const cfg: ___<Ustawienia> = { motyw: "szary" };',
+            options: ['Readonly', 'Frozen', 'Static', 'Const'],
+            answer: 'Readonly',
+            explanation: 'Readonly<T> oznacza wszystkie właściwości typu T jako tylko do odczytu.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ts-u6',
+    sectionTitle: 'Sekcja 3 · Poziom zaawansowany',
+    unitNumber: 6,
+    title: 'keyof, klasy i enum',
+    description: 'Panuj nad modyfikatorami dostępu i typowaniem kluczy obiektów.',
+    guidebook: [
+      {
+        title: 'Operator keyof',
+        description: 'keyof tworzy unię wszystkich nazw kluczy danego typu obiektu.',
+        code: 'type KluczKota = keyof Kot; // "imie" | "wiek"',
+      },
+    ],
+    nodes: [
+      {
+        id: 'ts-u6-l1',
+        kind: 'lesson',
+        title: 'Modyfikatory i keyof',
+        subtitle: 'Lekcja 1 z 1',
+        xpReward: 30,
+        exercises: [
+          {
+            id: 'ts-6-1',
+            type: 'fill_blank',
+            prompt: 'Ogranicz parametr klucz wyłącznie do istniejących kluczy typu T:',
+            codeTemplate: 'function pobierz<T, K extends ___ T>(obj: T, key: K) {\n  return obj[key];\n}',
+            options: ['keyof', 'typeof', 'in', 'keys'],
+            answer: 'keyof',
+            explanation: 'K extends keyof T gwarantuje, że nie odwołasz się do nieistniejącego pola obiektu.',
+          },
+        ],
+      },
+      {
+        id: 'ts-u6-chest',
+        kind: 'chest',
+        title: 'Korona TypeScriptu',
+        subtitle: 'Skarb finałowy',
+        xpReward: 0,
+        fishReward: 60,
+        exercises: [],
+      },
+    ],
+  },
+];

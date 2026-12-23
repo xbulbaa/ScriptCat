@@ -1,0 +1,207 @@
+import { LanguageCourse } from '../../types';
+
+export const sqlCourse: LanguageCourse = {
+  id: 'sql',
+  shortCode: 'SQL',
+  name: 'SQL',
+  tagline: 'Zadawaj pytania bazom danych jak profesjonalista',
+  difficulty: 'Uniwersalny',
+  accentTone: '#8f99a3',
+  units: [
+    {
+      id: 'sql-u1',
+      sectionTitle: 'Sekcja 1 · Zapytania do tabel',
+      unitNumber: 1,
+      title: 'SELECT i filtrowanie WHERE',
+      description: 'Pobieraj potrzebne kolumny i filtruj wiersze warunkiem WHERE.',
+      guidebook: [
+        {
+          title: 'Podstawowe zapytanie SELECT',
+          description: 'SELECT wybiera kolumny, FROM wskazuje tabelę, a WHERE filtruje wyniki.',
+          code: 'SELECT imie, wiek\nFROM koty\nWHERE wiek >= 2\nORDER BY wiek DESC;',
+        },
+      ],
+      nodes: [
+        {
+          id: 'sql-u1-l1',
+          kind: 'lesson',
+          title: 'Pierwsze SELECT',
+          subtitle: 'Lekcja 1 z 2',
+          xpReward: 15,
+          exercises: [
+            {
+              id: 'sql-1-1',
+              type: 'code_blocks',
+              prompt: 'Pobierz wszystkie kolumny z tabeli koty:',
+              tokens: ['SELECT', '*', 'FROM', 'koty', 'WHERE', 'GET'],
+              correctOrder: ['SELECT', '*', 'FROM', 'koty'],
+              explanation: 'Gwiazdka * w SELECT oznacza wszystkie kolumny tabeli.',
+            },
+            {
+              id: 'sql-1-2',
+              type: 'fill_blank',
+              prompt: 'Odfiltruj koty, które mają mniej niż 3 lata:',
+              codeTemplate: 'SELECT imie FROM koty\n___ wiek < 3;',
+              options: ['WHERE', 'IF', 'FILTER', 'HAVING'],
+              answer: 'WHERE',
+              explanation: 'Klauzula WHERE filtruje poszczególne wiersze przed ewentualnym grupowaniem.',
+            },
+            {
+              id: 'sql-1-3',
+              type: 'match_pairs',
+              prompt: 'Połącz klauzulę SQL z jej działaniem:',
+              pairs: [
+                { id: 'q1', left: 'ORDER BY', right: 'Sortuje wyniki' },
+                { id: 'q2', left: 'LIMIT 5', right: 'Zwraca max 5 wierszy' },
+                { id: 'q3', left: 'DISTINCT', right: 'Usuwa duplikaty' },
+                { id: 'q4', left: 'DESC', right: 'Kolejność malejąca' },
+              ],
+              explanation: 'Te cztery słowa kluczowe tworzą większość codziennych zapytań raportowych.',
+            },
+            {
+              id: 'sql-1-4',
+              type: 'type_code',
+              prompt: 'Wpisz zapytanie pobierające kolumnę imie z tabeli koty:',
+              placeholder: 'SELECT ... FROM ...',
+              answer: 'SELECT imie FROM koty',
+              acceptedAnswers: ['select imie from koty'],
+              explanation: 'W SQL wielkość liter słów kluczowych nie ma znaczenia, ale przyjęło się pisać je WIELKIMI literami.',
+            },
+          ],
+        },
+        {
+          id: 'sql-u1-chest',
+          kind: 'chest',
+          title: 'Skrzynka danych',
+          subtitle: 'Bonus rozdziału',
+          xpReward: 0,
+          fishReward: 30,
+          exercises: [],
+        },
+        {
+          id: 'sql-u1-l2',
+          kind: 'lesson',
+          title: 'Sortowanie i LIMIT',
+          subtitle: 'Lekcja 2 z 2',
+          xpReward: 20,
+          exercises: [
+            {
+              id: 'sql-1-5',
+              type: 'multiple_choice',
+              prompt: 'Jak posortować koty od najstarszego do najmłodszego?',
+              options: [
+                'ORDER BY wiek DESC',
+                'ORDER BY wiek ASC',
+                'SORT wiek MAX',
+                'GROUP BY wiek DESC',
+              ],
+              correctIndex: 0,
+              explanation: 'DESC (descending) sortuje malejąco, a ASC rosnąco.',
+            },
+            {
+              id: 'sql-1-6',
+              type: 'find_bug',
+              prompt: 'Wskaż błędną kolejność albo brakującą nazwę:',
+              lines: [
+                'SELECT imie',
+                'WHERE wiek > 2',
+                'FROM koty',
+              ],
+              bugLineIndex: 1,
+              fixedLine: 'FROM koty  -- FROM musi być przed WHERE',
+              explanation: 'W SQL klauzula FROM zawsze występuje przed WHERE.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sql-u2',
+      sectionTitle: 'Sekcja 1 · Relacje i podsumowania',
+      unitNumber: 2,
+      title: 'GROUP BY i agregacje',
+      description: 'Licz wiersze za pomocą COUNT, SUM oraz AVG.',
+      guidebook: [
+        {
+          title: 'Zliczanie danych',
+          description: 'Funkcja COUNT(*) liczy liczbę wierszy w każdej grupie.',
+          code: 'SELECT rasa, COUNT(*) AS ile\nFROM koty\nGROUP BY rasa;',
+        },
+      ],
+      nodes: [
+        {
+          id: 'sql-u2-l1',
+          kind: 'lesson',
+          title: 'COUNT i GROUP BY',
+          subtitle: 'Lekcja 1 z 1',
+          xpReward: 20,
+          exercises: [
+            {
+              id: 'sql-2-1',
+              type: 'fill_blank',
+              prompt: 'Policz wszystkie koty w tabeli:',
+              codeTemplate: 'SELECT ___(*) FROM koty;',
+              options: ['COUNT', 'SUM', 'LEN', 'TOTAL'],
+              answer: 'COUNT',
+              explanation: 'COUNT(*) zwraca łączną liczbę wierszy pasujących do zapytania.',
+            },
+            {
+              id: 'sql-2-2',
+              type: 'multiple_choice',
+              prompt: 'Czym różni się HAVING od WHERE?',
+              options: [
+                'HAVING filtruje grupy po GROUP BY, a WHERE wiersze przed grupowaniem',
+                'Nie różnią się niczym',
+                'HAVING działa tylko z JOIN',
+                'WHERE jest wolniejsze w małych tabelach',
+              ],
+              correctIndex: 0,
+              explanation: 'Gdy filtrujesz wynik funkcji agregującej (np. COUNT(*) > 5), używasz HAVING.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sql-u3',
+      sectionTitle: 'Sekcja 2 · Łączenie tabel',
+      unitNumber: 3,
+      title: 'Relacje JOIN',
+      description: 'Łącz dane z wielu tabel za pomocą INNER JOIN i LEFT JOIN.',
+      guidebook: [
+        {
+          title: 'INNER JOIN vs LEFT JOIN',
+          description: 'LEFT JOIN zachowuje wszystkie wiersze z lewej tabeli nawet bez dopasowania.',
+          code: 'SELECT k.imie, o.miasto\nFROM koty k\nLEFT JOIN opiekunowie o ON k.opiekun_id = o.id;',
+        },
+      ],
+      nodes: [
+        {
+          id: 'sql-u3-boss',
+          kind: 'boss',
+          title: 'Wyzwanie JOIN',
+          subtitle: 'Sprawdzian · +30 XP',
+          xpReward: 30,
+          exercises: [
+            {
+              id: 'sql-3-1',
+              type: 'code_blocks',
+              prompt: 'Połącz tabelę koty z opiekunowie po id opiekuna:',
+              tokens: ['JOIN', 'opiekunowie', 'ON', 'koty.op_id = opiekunowie.id', 'WHERE'],
+              correctOrder: ['JOIN', 'opiekunowie', 'ON', 'koty.op_id = opiekunowie.id'],
+              explanation: 'Warunek łączenia tabel w SQL zawsze podajemy po słowie kluczowym ON.',
+            },
+            {
+              id: 'sql-3-2',
+              type: 'multiple_choice',
+              prompt: 'Który JOIN zwróci wszystkie koty, nawet te bez przypisanego opiekuna?',
+              options: ['LEFT JOIN', 'INNER JOIN', 'CROSS JOIN', 'STRICT JOIN'],
+              correctIndex: 0,
+              explanation: 'LEFT JOIN zachowuje wszystkie rekordy z lewej tabeli (koty), wstawiając NULL gdy brak pary.',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
